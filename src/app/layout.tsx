@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://panaymimarlik.com"),
+    metadataBase: new URL("https://panaymimarlik.netlify.app"),
     title: {
         template: "%s | Panay Mimarlık",
         default: "Panay Mimarlık | Mimarlık & Müteahhitlik",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         "ev yapımı",
         "tadilat",
     ],
-    authors: [{ name: "Ömer Panay", url: "https://panaymimarlik.com/hakkimda" }],
+    authors: [{ name: "Ömer Panay", url: "https://panaymimarlik.netlify.app/hakkimda" }],
     creator: "Ömer Panay",
     publisher: "Panay Mimarlık",
     robots: {
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     openGraph: {
         type: "website",
         locale: "tr_TR",
-        url: "https://panaymimarlik.com",
+        url: "https://panaymimarlik.netlify.app",
         siteName: "Panay Mimarlık",
         title: "Panay Mimarlık | Hayalleri İnşa Ediyoruz",
         description:
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
         // google: "your-google-verification-code",
     },
     alternates: {
-        canonical: "https://panaymimarlik.com",
+        canonical: "https://panaymimarlik.netlify.app",
     },
 };
 
@@ -88,8 +88,8 @@ const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Panay Mimarlık",
-    url: "https://panaymimarlik.com",
-    logo: "https://panaymimarlik.com/PANAY.png",
+    url: "https://panaymimarlik.netlify.app",
+    logo: "https://panaymimarlik.netlify.app/PANAY.png",
     description:
         "20 yılı aşkın deneyimimizle mimari tasarım, inşaat ve kentsel dönüşüm hizmetleri.",
     address: {
@@ -116,7 +116,7 @@ const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "Architect",
     name: "Panay Mimarlık",
-    image: "https://panaymimarlik.com/PANAY.png",
+    image: "https://panaymimarlik.netlify.app/PANAY.png",
     telephone: "+90-546-614-9567",
     email: "omerpanay10@gmail.com",
     address: {
