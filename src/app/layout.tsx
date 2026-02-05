@@ -81,6 +81,9 @@ export const metadata: Metadata = {
     alternates: {
         canonical: "https://panaymimarlik.netlify.app",
     },
+    icons: {
+        icon: "/favicon.ico",
+    },
 };
 
 // JSON-LD Schema for Organization
