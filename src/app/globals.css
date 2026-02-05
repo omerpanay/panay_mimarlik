@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* ============================================
    PANAY MIMARLIK - BRUTALIST ELEGANCE THEME
    ============================================ */

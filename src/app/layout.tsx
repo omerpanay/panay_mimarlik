@@ -60,7 +60,7 @@ export const metadata: Metadata = {
             "20 yılı aşkın deneyimimizle mimari tasarım, inşaat ve kentsel dönüşüm projelerinizde yanınızdayız.",
         images: [
             {
-                url: "/PANAY.png",
+                url: "/panay.webp",
                 width: 1200,
                 height: 630,
                 alt: "Panay Mimarlık",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
         title: "Panay Mimarlık | Mimarlık & Müteahhitlik",
         description:
             "20 yılı aşkın deneyimimizle mimari tasarım ve inşaat projelerinizde yanınızdayız.",
-        images: ["/PANAY.png"],
+        images: ["/panay.webp"],
     },
     verification: {
         // Add your verification codes when you have them
@@ -89,7 +89,7 @@ const organizationSchema = {
     "@type": "Organization",
     name: "Panay Mimarlık",
     url: "https://panaymimarlik.netlify.app",
-    logo: "https://panaymimarlik.netlify.app/PANAY.png",
+    logo: "https://panaymimarlik.netlify.app/panay.webp",
     description:
         "20 yılı aşkın deneyimimizle mimari tasarım, inşaat ve kentsel dönüşüm hizmetleri.",
     address: {
@@ -116,7 +116,7 @@ const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "Architect",
     name: "Panay Mimarlık",
-    image: "https://panaymimarlik.netlify.app/PANAY.png",
+    image: "https://panaymimarlik.netlify.app/panay.webp",
     telephone: "+90-546-614-9567",
     email: "omerpanay10@gmail.com",
     address: {

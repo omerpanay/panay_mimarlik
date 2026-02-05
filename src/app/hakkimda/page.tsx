@@ -10,7 +10,7 @@ export const metadata: Metadata = {
         title: "Ömer Panay | Panay Mimarlık Kurucusu",
         description:
             "Mimari vizyonunuzu gerçeğe dönüştüren deneyimli mimar Ömer Panay hakkında bilgi edinin.",
-        images: ["/PANAY.png"],
+        images: ["/panay.webp"],
     },
 };
 
@@ -25,7 +25,7 @@ export default function HakkimdaPage() {
                         <div className="relative">
                             <div className="relative aspect-[3/4] max-w-md mx-auto lg:mx-0 overflow-hidden">
                                 <Image
-                                    src="/PANAY.png"
+                                    src="/panay.webp"
                                     alt="Ömer Panay - Panay Mimarlık Kurucusu"
                                     fill
                                     className="object-cover"

@@ -7,11 +7,11 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-    { href: "/hakkimda", label: "Hakkımda", isPage: true },
-    { href: "#hakkimizda", label: "Hakkımızda", isPage: false },
-    { href: "#projeler", label: "Projeler", isPage: false },
-    { href: "#hizmetler", label: "Hizmetler", isPage: false },
-    { href: "#iletisim", label: "İletişim", isPage: false },
+    { href: "#hakkimizda", label: "Hakkımızda" },
+    { href: "#projeler", label: "Projeler" },
+    { href: "#hizmetler", label: "Hizmetler" },
+    { href: "#bizkimiz", label: "Biz Kimiz" },
+    { href: "#iletisim", label: "İletişim" },
 ];
 
 export default function Navbar() {
@@ -26,6 +26,26 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Smooth scroll handler
+    const handleNavClick = (
+        e: React.MouseEvent<HTMLAnchorElement>,
+        href: string
+    ) => {
+        e.preventDefault();
+        setIsMobileMenuOpen(false);
+
+        // Small delay to allow menu to close
+        setTimeout(() => {
+            const element = document.querySelector(href);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }
+        }, 100);
+    };
+
     return (
         <motion.header
             initial={{ y: -100 }}
@@ -33,9 +53,7 @@ export default function Navbar() {
             transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
             className={cn(
                 "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-                isScrolled
-                    ? "bg-[#0a0a0a] shadow-lg"
-                    : "bg-transparent"
+                isScrolled ? "bg-[#0a0a0a] shadow-lg" : "bg-transparent"
             )}
         >
             <nav className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -55,28 +73,20 @@ export default function Navbar() {
                     <ul className="hidden md:flex items-center gap-8">
                         {navItems.map((item) => (
                             <li key={item.href}>
-                                {item.isPage ? (
-                                    <Link
-                                        href={item.href}
-                                        className="relative text-sm font-medium text-white/80 hover:text-white transition-colors duration-300 group"
-                                    >
-                                        {item.label}
-                                        <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#c9a227] transition-all duration-300 group-hover:w-full" />
-                                    </Link>
-                                ) : (
-                                    <a
-                                        href={item.href}
-                                        className="relative text-sm font-medium text-white/80 hover:text-white transition-colors duration-300 group"
-                                    >
-                                        {item.label}
-                                        <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#c9a227] transition-all duration-300 group-hover:w-full" />
-                                    </a>
-                                )}
+                                <a
+                                    href={item.href}
+                                    onClick={(e) => handleNavClick(e, item.href)}
+                                    className="relative text-sm font-medium text-white/80 hover:text-white transition-colors duration-300 group"
+                                >
+                                    {item.label}
+                                    <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#c9a227] transition-all duration-300 group-hover:w-full" />
+                                </a>
                             </li>
                         ))}
                         <li>
                             <a
                                 href="#iletisim"
+                                onClick={(e) => handleNavClick(e, "#iletisim")}
                                 className="px-6 py-2.5 text-sm font-medium text-[#0a0a0a] bg-[#c9a227] hover:bg-[#b8922a] transition-colors duration-300"
                             >
                                 Teklif Al
@@ -108,29 +118,19 @@ export default function Navbar() {
                         <ul className="flex flex-col py-4 px-6">
                             {navItems.map((item) => (
                                 <li key={item.href}>
-                                    {item.isPage ? (
-                                        <Link
-                                            href={item.href}
-                                            onClick={() => setIsMobileMenuOpen(false)}
-                                            className="block py-3 text-lg text-white/80 hover:text-white transition-colors"
-                                        >
-                                            {item.label}
-                                        </Link>
-                                    ) : (
-                                        <a
-                                            href={item.href}
-                                            onClick={() => setIsMobileMenuOpen(false)}
-                                            className="block py-3 text-lg text-white/80 hover:text-white transition-colors"
-                                        >
-                                            {item.label}
-                                        </a>
-                                    )}
+                                    <a
+                                        href={item.href}
+                                        onClick={(e) => handleNavClick(e, item.href)}
+                                        className="block py-3 text-lg text-white/80 hover:text-white transition-colors"
+                                    >
+                                        {item.label}
+                                    </a>
                                 </li>
                             ))}
                             <li className="pt-4">
                                 <a
                                     href="#iletisim"
-                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    onClick={(e) => handleNavClick(e, "#iletisim")}
                                     className="block w-full py-3 text-center text-[#0a0a0a] bg-[#c9a227]"
                                 >
                                     Teklif Al
